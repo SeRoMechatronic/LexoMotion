@@ -1,0 +1,17 @@
+LexoMotion
+Copyright 2026 Sebastian Rojas-Ordoñez, Mikel Segura, Irune Yarza and Ekaitz Zulueta
+
+This repository contains the code and data of the article "LexoMotion: grounding
+language-model reasoning in safe manoeuvres for mobile robot navigation".
+
+Third-party models
+------------------
+The base models are not distributed here. scripts/download.py fetches them from
+Hugging Face at the revisions used in the article:
+
+  Qwen/Qwen3.5-4B                          Apache License 2.0
+  google-bert/bert-base-uncased            Apache License 2.0
+  sentence-transformers/all-MiniLM-L6-v2   Apache License 2.0
+
+The LoRA adapters in the release are fine-tuned from Qwen3.5-4B, and the
+grounding classifiers are fine-tuned from bert-base-uncased.

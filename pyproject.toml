@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lexomotion"
+version = "1.0.0"
+description = "Grounding language-model reasoning in safe manoeuvres for mobile robot navigation"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [
+  { name = "Sebastian Rojas-Ordoñez" },
+  { name = "Mikel Segura" },
+  { name = "Irune Yarza" },
+  { name = "Ekaitz Zulueta" },
+]
+keywords = ["robot navigation", "large language models", "grounding", "safety filter", "mobile robots", "reinforcement learning"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: POSIX :: Linux",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Core: the 2D simulator, the environment, the safety filter and the Nav2-like baseline.
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "numba>=0.59",
+  "scikit-image>=0.22",
+  "pillow>=10",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+# The LexoMotion agent: classifier, document search and the client of the reasoner.
+agent = ["torch>=2.4", "transformers>=4.56", "sentence-transformers>=3", "faiss-cpu>=1.8", "openai>=1.40", "huggingface-hub>=0.24"]
+# Serving the reasoner (Qwen3.5-4B) on the GPU.
+serve = ["vllm>=0.11"]
+# Training path 2 (LoRA: STaR and GRPO).
+train = ["peft>=0.13", "accelerate>=1.0"]
+# Baseline B2 (PPO).
+rl = ["gymnasium>=1.0", "stable-baselines3>=2.4", "tensorboard"]
+# Tables, figures and demo videos.
+analysis = ["matplotlib>=3.8", "imageio-ffmpeg"]
+all = ["lexomotion[agent,serve,train,rl,analysis]"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.urls]
+Repository = "https://github.com/SeRoMechatronic/LexoMotion"
+
+[tool.setuptools.packages.find]
+include = ["lexomotion*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E702", "E731", "E741", "E501", "B905", "B023", "E701", "B007", "B006", "B008", "E402"]

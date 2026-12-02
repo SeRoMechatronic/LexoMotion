@@ -1,0 +1,58 @@
+{
+ "note": "Two runs with the same model (qwen-r2) and classifier (runs/loop/r2/cls). Warehouse and twin were re-run after the final pedestrian model; office and cul-de-sac have no pedestrians, so their episodes are unaffected.",
+ "runs": [
+  {
+   "method": "lexomotion",
+   "variant": "full",
+   "scenarios": [
+    "office",
+    "culdesac"
+   ],
+   "split": "test",
+   "n": 100,
+   "offset": 0,
+   "workers": 8,
+   "conc": 16,
+   "cls": "runs/loop/r2/cls",
+   "model": "qwen-r2",
+   "ppo_model": "runs/ppo/final.zip",
+   "eps": 0.0,
+   "sample": false,
+   "temp": 0.7,
+   "no_safety": false,
+   "record": true,
+   "snap": 0.0,
+   "traj": true,
+   "tag": "lexomotion_final",
+   "n_episodes": 200,
+   "started": "2026-11-13 12:31:08"
+  },
+  {
+   "method": "lexomotion",
+   "variant": "full",
+   "scenarios": [
+    "warehouse",
+    "twin"
+   ],
+   "split": "test",
+   "n": 100,
+   "offset": 0,
+   "workers": 8,
+   "conc": 16,
+   "cls": "runs/loop/r2/cls",
+   "model": "qwen-r2",
+   "ppo_model": "runs/ppo/final.zip",
+   "eps": 0.0,
+   "sample": false,
+   "temp": 0.7,
+   "no_safety": false,
+   "safety_dyn": false,
+   "record": true,
+   "snap": 0.0,
+   "traj": true,
+   "tag": "lexomotion_final",
+   "n_episodes": 200,
+   "started": "2026-11-13 13:39:03"
+  }
+ ]
+}

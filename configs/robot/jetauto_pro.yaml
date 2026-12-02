@@ -1,0 +1,33 @@
+# Hiwonder JetAuto Pro: the parameters used by LexoMotion (lexomotion/robot.py),
+# with the measurement or configuration each one comes from.
+
+footprint:
+  length_m: 0.30          # collision footprint, wheels included
+  width_m: 0.26
+  costmap_radius_m: 0.17  # robot_radius of the robot's Nav2 costmaps
+
+base:                     # four-wheel mecanum base
+  v_max_mps: 0.26         # forward limit of the robot's Nav2 controller
+  vy_max_mps: 0.20        # lateral (strafe) limit of the manufacturer's driver
+  w_max_radps: 1.0        # rotation limit of the robot's Nav2 controller
+  acc_lin_mps2: 2.0       # calibrated virtual base of the Isaac Sim twin
+  acc_ang_radps2: 20.0
+  executed_fraction:      # measured on the physical robot (commanded vs. executed)
+    forward: 0.985
+    lateral: 1.00
+    rotation: [0.978, 1.022]
+  command_timeout_s: 0.3  # dead-man timer of the motor board
+
+lidar:                    # YDLidar G4
+  mount_x_m: 0.096        # forward offset from the base centre
+  rays: 756
+  rate_hz: 11.8
+  range_m: [0.12, 16.0]
+  noise_std_m: 0.0048     # median per-ray std. dev. over 20 scans, robot standing still
+  blocked_beyond_rad: 1.65  # the chassis blocks every beam behind +-1.65 rad
+
+nav2_baseline:            # the robot's Nav2 setup, mirrored by lexomotion/baselines/nav2like.py
+  global_planner: NavFn (Dijkstra/A*) at 1 Hz, unknown space allowed
+  local_controller: DWB at 10 Hz, vx in [0, 0.26] m/s, vy = 0, wz in [-1, 1] rad/s
+  accelerations: {lin_mps2: 2.5, ang_radps2: 3.2}
+  recovery: spin + back up 0.15 m after 10 s without 0.1 m of progress

@@ -1,0 +1,124 @@
+{
+ "lexomotion_final": {
+  "label": "LexoMotion (ours)",
+  "color": 0,
+  "llm": true
+ },
+ "nav2_nosafety": {
+  "label": "Nav2-like (B1)",
+  "color": 1
+ },
+ "ppo": {
+  "label": "PPO (B2)",
+  "color": 2
+ },
+ "lexomotion_vla": {
+  "label": "Direct VLA (B3 = C)",
+  "color": 3,
+  "llm": true
+ },
+ "route_only": {
+  "label": "Route following (ref.)",
+  "color": 4
+ },
+ "lexomotion_zeroshot": {
+  "label": "LexoMotion zero-shot (D)",
+  "color": 5,
+  "llm": true
+ },
+ "lexomotion_norag": {
+  "label": "LexoMotion w/o RAG (A)",
+  "color": 6,
+  "llm": true
+ },
+ "lexomotion_nollm": {
+  "label": "LexoMotion w/o LLM (B)",
+  "color": 7
+ },
+ "nav2_safety": {
+  "label": "Nav2-like + filter",
+  "color": 1
+ },
+ "_main_order": [
+  "lexomotion_final",
+  "nav2_nosafety",
+  "ppo",
+  "lexomotion_vla",
+  "route_only"
+ ],
+ "_traj_method": "lexomotion_final",
+ "_action_names_en": [
+  "fast-forward",
+  "cautious-forward",
+  "arc-left",
+  "arc-right",
+  "strafe-left",
+  "strafe-right",
+  "stop",
+  "back-up-turn",
+  "face-goal",
+  "follow-route"
+ ],
+ "_prompt_example": {
+  "dir": "lexomotion_final",
+  "scenario": "warehouse",
+  "index": 0
+ },
+ "_action_dirs": [
+  {
+   "dir": "lexomotion_zeroshot",
+   "label": "LexoMotion zero-shot (D)"
+  },
+  {
+   "dir": "stage_r1_full",
+   "label": "LexoMotion after round 1"
+  },
+  {
+   "dir": "lexomotion_final",
+   "label": "LexoMotion final"
+  },
+  {
+   "dir": "lexomotion_norag",
+   "label": "LexoMotion w/o RAG (A)"
+  },
+  {
+   "dir": "lexomotion_nollm",
+   "label": "LexoMotion w/o LLM (B)"
+  }
+ ],
+ "_loop_stages": [
+  {
+   "dir": "lexomotion_zeroshot",
+   "label": "Zero-shot"
+  },
+  {
+   "dir": "stage_rule_reward",
+   "label": "P1, R>0 rule (r1)"
+  },
+  {
+   "dir": "stage_rule_adv",
+   "label": "P1, advantage (r1)"
+  },
+  {
+   "dir": "stage_clsonly",
+   "label": "P1 only (r2)"
+  },
+  {
+   "dir": "stage_r1_full",
+   "label": "P1+P2 (r1)"
+  },
+  {
+   "dir": "lexomotion_final",
+   "label": "P1+P2 (r2)"
+  }
+ ],
+ "ppo_safety": {
+  "label": "PPO + filter",
+  "color": 2
+ },
+ "stage_r1_full": {
+  "label": "LexoMotion after round 1",
+  "color": 0,
+  "llm": true
+ }
+}

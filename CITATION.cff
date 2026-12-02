@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite the article below."
+title: "LexoMotion"
+abstract: "Code, knowledge base, trained models and raw results of LexoMotion, a navigation agent that grounds the reasoning of a language model in safe manoeuvres of a mobile robot."
+type: software
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/SeRoMechatronic/LexoMotion"
+keywords:
+  - robot navigation
+  - large language models
+  - grounding
+  - safety filter
+  - mobile robots
+authors:
+  - family-names: Rojas-Ordoñez
+    given-names: Sebastian
+    orcid: "https://orcid.org/0009-0000-5142-1284"
+    affiliation: "University of the Basque Country (UPV/EHU); IKERLAN"
+  - family-names: Segura
+    given-names: Mikel
+    orcid: "https://orcid.org/0000-0002-8782-5464"
+    affiliation: IKERLAN
+  - family-names: Yarza
+    given-names: Irune
+    orcid: "https://orcid.org/0000-0002-3607-7443"
+    affiliation: IKERLAN
+  - family-names: Zulueta
+    given-names: Ekaitz
+    orcid: "https://orcid.org/0000-0001-6062-9343"
+    affiliation: "University of the Basque Country (UPV/EHU)"
+preferred-citation:
+  type: article
+  title: "LexoMotion: grounding language-model reasoning in safe manoeuvres for mobile robot navigation"
+  journal: "Engineering Applications of Artificial Intelligence"
+  status: submitted
+  year: 2026
+  authors:
+    - family-names: Rojas-Ordoñez
+      given-names: Sebastian
+      orcid: "https://orcid.org/0009-0000-5142-1284"
+    - family-names: Segura
+      given-names: Mikel
+      orcid: "https://orcid.org/0000-0002-8782-5464"
+    - family-names: Yarza
+      given-names: Irune
+      orcid: "https://orcid.org/0000-0002-3607-7443"
+    - family-names: Zulueta
+      given-names: Ekaitz
+      orcid: "https://orcid.org/0000-0001-6062-9343"

@@ -1,0 +1,30 @@
+{
+ "method": "lexomotion",
+ "variant": "full",
+ "scenarios": [
+  "office",
+  "culdesac",
+  "warehouse",
+  "twin"
+ ],
+ "split": "test",
+ "n": 50,
+ "offset": 0,
+ "workers": 8,
+ "conc": 16,
+ "cls": "runs/loop/r1/cls_rule_reward",
+ "model": "qwen35-4b",
+ "ppo_model": "runs/ppo/final.zip",
+ "eps": 0.0,
+ "sample": false,
+ "temp": 0.7,
+ "no_safety": false,
+ "safety_dyn": false,
+ "record": true,
+ "snap": 0.0,
+ "traj": true,
+ "tag": "stage_rule_reward",
+ "out": "results/eval/stage_rule_reward",
+ "n_episodes": 200,
+ "started": "2026-11-13 16:04:40"
+}

@@ -1,0 +1,12 @@
+# Occupancy map of the dining-hall twin (about 9.1 x 30.9 m), built from the 2D
+# lidar (YDLidar G4) of the virtual robot in the Isaac Sim twin of the room.
+image: dining_hall_twin.pgm
+mode: trinary
+resolution: 0.05000000074505806
+origin:
+- -4.9838
+- -14.7345
+- 0.0
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.25

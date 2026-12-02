@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# downloaded or produced locally (see scripts/download.py)
+models/
+runs/
+reports/
+logs/
+.downloaded/
+
+# raw results come from the release archives; only the per-episode metrics are versioned
+results/eval/*/tuples*.jsonl
+results/eval/*/traj/
+results/isaac/*/tuples.jsonl
+results/isaac/*/traj_*.npz
+results/isaac/demo/

@@ -1,0 +1,30 @@
+{
+ "method": "lexomotion",
+ "variant": "nollm",
+ "scenarios": [
+  "office",
+  "culdesac",
+  "warehouse",
+  "twin"
+ ],
+ "split": "test",
+ "n": 100,
+ "offset": 0,
+ "workers": 8,
+ "conc": 16,
+ "cls": "runs/loop/r2/cls_nollm",
+ "model": "qwen35-4b",
+ "ppo_model": "runs/ppo/final.zip",
+ "eps": 0.0,
+ "sample": false,
+ "temp": 0.7,
+ "no_safety": false,
+ "safety_dyn": false,
+ "record": true,
+ "snap": 0.0,
+ "traj": true,
+ "tag": "lexomotion_nollm",
+ "out": "results/eval/lexomotion_nollm",
+ "n_episodes": 400,
+ "started": "2026-11-13 14:26:47"
+}

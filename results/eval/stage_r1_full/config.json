@@ -1,0 +1,30 @@
+{
+ "method": "lexomotion",
+ "variant": "full",
+ "scenarios": [
+  "office",
+  "culdesac",
+  "warehouse",
+  "twin"
+ ],
+ "split": "test",
+ "n": 50,
+ "offset": 0,
+ "workers": 8,
+ "conc": 16,
+ "cls": "runs/loop/r1/cls",
+ "model": "qwen-r1",
+ "ppo_model": "runs/ppo/final.zip",
+ "eps": 0.0,
+ "sample": false,
+ "temp": 0.7,
+ "no_safety": false,
+ "safety_dyn": false,
+ "record": true,
+ "snap": 0.0,
+ "traj": true,
+ "tag": "stage_r1_full",
+ "out": "results/eval/stage_r1_full",
+ "n_episodes": 200,
+ "started": "2026-11-13 14:36:26"
+}
